@@ -105,17 +105,20 @@ At application runtime, the same tiering applies:
 
 ---
 
-## Setup & Tests
+## Quickstart: Run Locally
 
 ```bash
-# Install package with dev dependencies
-pip install -e ".[dev]"
+# Generate synthetic data & train PD scorecard
+.venv/bin/python scripts/generate_synthetic_data.py && .venv/bin/python scripts/train_pd_model.py
 
-# Optional: configure Gemini API key for live extraction/chat
-cp .env.example .env
+# Launch Dual-View Streamlit Workbench
+.venv/bin/streamlit run src/tracepd/ui/workbench.py
 
-# Run unit & guardrail tests (works deterministically offline without live API keys)
-pytest
+# Launch Cloud Run-ready FastAPI server
+.venv/bin/uvicorn tracepd.api.app:app --reload --port 8080
+
+# Run full unit + guardrail test suite (works deterministically offline without live API keys)
+.venv/bin/pytest -v
 ```
 
 See [PLAN.md](./PLAN.md) for current implementation progress.

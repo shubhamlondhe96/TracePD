@@ -73,14 +73,14 @@
 
 ---
 
-## Phase 5: Strict Two-View Projector, Customer Chat, API, UI & Guardrail Suite *(Next Phase)*
+## Phase 5: Strict Two-View Projector, Customer Chat, API, UI & Guardrail Suite *(Completed)*
 **Model Tier**: **Gemini 4 Neon** (switch selector in Phase 5, or `pro`) for API, UI & Chat plumbing · **Gemini 4 Carbon** for guardrail suite · Docs: `flash` · Git checkpoint: `flash_lite`
 
-- [ ] Implement `src/tracepd/views/` projections enforcing strict isolation:
-  - [ ] `CreditOfficerView`: full masked evidence, citations, `calibrated_pd`, WOE drivers, FOIR breakdown, policy gates
-  - [ ] `CustomerView`: plain-language summary, customer-safe reasons, actionable `WhatIfPath` options only (zero raw PD, WOE, internal cutoffs, or approval guarantees)
-- [ ] Implement bounded Customer Q&A assistant in `src/tracepd/chat/` (`GEMINI_CHAT_MODEL`, default `gemini-2.5-flash-lite`) strictly scoped to `CustomerView`
-- [ ] Build FastAPI service endpoints in `src/tracepd/api/` (Cloud Run ready)
-- [ ] Build clean dual-view demo workbench in `src/tracepd/ui/` (Credit Officer | Customer)
-- [ ] Complete guardrail test suite in `tests/guardrails/` (PII leakage, `CustomerView` & chat isolation, no-LLM-PD enforcement)
-- [ ] Final end-to-end verification across all 3 canonical borrowers and update `PLAN.md` / `README.md` (`flash`)
+- [x] Implement `src/tracepd/views/projector.py` (`CreditOfficerView` vs `CustomerView` with `resulting_foir` stripped on customer side)
+  - [x] `CreditOfficerView`: full masked evidence, citations, `calibrated_pd`, WOE drivers, FOIR breakdown, policy gates
+  - [x] `CustomerView`: plain-language summary, customer-safe reasons, actionable `WhatIfPath` options only (zero raw PD, WOE, internal cutoffs, or approval guarantees)
+- [x] Implement `src/tracepd/chat/assistant.py` (`gemini-2.5-flash-lite` + offline fallback strictly over `CustomerView`)
+- [x] Build `src/tracepd/pipeline.py` & `src/tracepd/api/app.py` (`/health`, `/model-card`, `/demo/borrowers`, `/assess/demo/{archetype}`, `/assess/upload`, `/customer/chat`)
+- [x] Build `src/tracepd/ui/workbench.py` (3-tab Dual-View Streamlit Workbench: Credit Officer | Customer + Chat | Model Governance Card with Deciles & Champion vs Challenger)
+- [x] Update `models/model_card.json` with descending Risk Decile Gains/KS/Lift (`D1`–`D10`) and Champion (`WOE + LogisticRegression`) vs Challenger (`Monotonic HistGradientBoosting`, `RandomForest`) benchmarks
+- [x] Full 16-test `pytest` suite (`tests/guardrails/test_view_isolation.py`, `tests/unit/test_api.py`, etc.) passing with 0 ruff errors
