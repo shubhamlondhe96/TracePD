@@ -4,9 +4,10 @@
 
 ---
 
-## Model-Tier Routing Legend
-- **`pro` (High-Reasoning Model)**: Statistical PD modeling, core pipeline code, PII masking, Gemini structured extraction prompts, FOIR/counterfactual math, API/UI wiring, and guardrail/unit tests.
-- **`flash` / `flash_lite` (Fast Model)**: Living plan updates, README/documentation refreshes, and git staging/commit checkpoints (see `.agents/skills/docs-and-git-ops/SKILL.md`).
+## Specific Model Routing Legend
+- **Gemini 4 Carbon (`inherit` / `pro` — Best Coding & Reasoning Model)**: All Python code, Statistical PD modeling (`WOE/IV`, Logistic Regression, calibration), PII masking, Gemini extraction logic, FOIR/What-If math, API/UI, and tests.
+- **Gemini 4 Hydrogen (`flash` — Fast Docs Model)**: Living `PLAN.md`, `README.md`, and documentation updates.
+- **Flash-Lite (`flash_lite` — Lightest Utility Model)**: `git status`, `git add`, conventional `git commit` checkpoints, and trivial formatting cleanups.
 
 ---
 

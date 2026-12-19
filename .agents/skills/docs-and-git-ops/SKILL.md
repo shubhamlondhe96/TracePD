@@ -10,19 +10,18 @@ description: >-
 
 Follow the user's compute-efficiency mandate: **never burn heavy reasoning model quota on routine markdown updates or git commit plumbing when a fast model suffices.**
 
+## Specific Model Delegation Table
+
+| Routine Task | Specific Model | `invoke_subagent` Setting |
+| :--- | :--- | :--- |
+| **Plans & Docs** (`PLAN.md`, `README.md`, `SKILLS.md`, changelogs, runbooks) | **Gemini 4 Hydrogen** | `TypeName: "self"`, `Model: "flash"`, `Role: "Docs and Plan Writer"` |
+| **Git & Repo Hygiene** (`git status`, `git diff`, staging files, conventional `git commit`, trivial formatting) | **Flash-Lite** | `TypeName: "self"`, `Model: "flash_lite"`, `Role: "Git Commit Runner"` |
+
 ## Delegation Procedure
 
-1. **When to Delegate**
-   - Updating checkboxes, milestones, or scope revisions in `PLAN.md`.
-   - Writing or refreshing `README.md`, `SKILLS.md`, setup guides, or API usage examples.
-   - Inspecting `git status` / `git diff --stat`, staging clean file sets, and creating conventional git commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
-
-2. **How to Invoke**
-   - Call `invoke_subagent` with:
-     - `TypeName: "self"`
-     - `Model: "flash"` (or `"flash_lite"` for trivial single-file edits or git commits)
-     - `Role`: e.g. `"Docs and Git Maintainer"`
-     - `Prompt`: Provide exact facts/changes completed, files to update, and commit scope so the subagent does not need broad codebase exploration.
+1. **Never use Hydrogen/`flash` or `flash_lite` to write core Python logic, PD math, or guardrail tests** — keep all coding and modeling strictly on **Gemini 4 Carbon**.
+2. **For Plan / README updates**: Invoke a `Model: "flash"` subagent with the exact facts/checkboxes to update.
+3. **For Git commits**: Invoke a `Model: "flash_lite"` subagent with the exact files to stage and commit scope.
 
 3. **Commit Hygiene Rules**
    - Verify `.env`, raw PII samples, and large binary artifacts (`*.joblib`, `*.pkl`) are excluded before staging.

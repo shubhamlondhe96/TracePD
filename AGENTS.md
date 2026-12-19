@@ -16,20 +16,18 @@ description: TracePD workspace rules — credit risk modeling standards, non-neg
 
 ---
 
-## 2. Agent Model-Tier Routing Policy (Development Workflow)
+## 2. Specific Task-to-Model Routing Policy
 
-Use compute intentionally based on task complexity:
+Every task in this repository uses a dedicated model matched to its difficulty:
 
-### Use Best / High-Reasoning Model (`pro` / Primary Model) For:
-- **Statistical PD Engine (`src/tracepd/pd_model/`)**: Synthetic credit cohort generation, WOE/IV monotonic binning, Logistic Regression scorecard fitting, probability calibration (Platt/Isotonic), and risk metrics (AUC, Gini, KS, Brier, calibration curves).
-- **Core Pipeline Code (`src/tracepd/{pii,ingest,intelligence,decision,views,chat,api}/`)**: PII redaction patterns, Gemini structured output schemas & prompts, FOIR/affordability math, counterfactual ("path forward") solver, and API/UI state wiring.
-- **Guardrail & Unit Tests (`tests/`)**: Writing and debugging schema isolation, PII masking, and deterministic policy tests.
+| Task Type | Exact Model to Use | How to Execute in Antigravity |
+| :--- | :--- | :--- |
+| **1. PD Model & Math** (`src/tracepd/pd_model/`: synthetic cohort, WOE/IV, Logistic Regression, calibration, `AUC`/`Gini`/`KS`/`Brier`) | **Gemini 4 Carbon** *(Best reasoning & coding model)* | Execute directly in primary **Gemini 4 Carbon** session (or `invoke_subagent` with `Model: "inherit"` / `"pro"`). |
+| **2. All Production Code & Guardrail Tests** (`src/tracepd/{pii,ingest,intelligence,decision,views,chat,api,ui}/`, `tests/`) | **Gemini 4 Carbon** *(Best reasoning & coding model)* | Execute directly in primary **Gemini 4 Carbon** session (or `invoke_subagent` with `Model: "inherit"` / `"pro"`). |
+| **3. Plans & Documentation** (`PLAN.md`, `README.md`, `SKILLS.md`, architecture notes, runbooks) | **Gemini 4 Hydrogen** *(Fast execution tier)* | Delegate via `invoke_subagent` with `Model: "flash"`. |
+| **4. Git Operations & Trivial Cleanups** (`git status`, `git diff`, staging, conventional commits, comment/formatting tweaks) | **Flash-Lite** *(Lightest, fastest utility tier)* | Delegate via `invoke_subagent` with `Model: "flash_lite"`. |
 
-### Delegate to Simple / Fast Models (`invoke_subagent` with `Model: "flash"` or `"flash_lite"`) For:
-- **Plans & Documentation**: Creating or updating `PLAN.md`, `README.md`, `SKILLS.md`, architecture summaries, and runbooks.
-- **Git & Repo Hygiene**: Inspecting `git status`/`git diff`, drafting conventional commit messages, staging files, committing checkpoints, and trivial config/comment cleanups.
-
-*(Within the TracePD application runtime itself, mirror this principle: use `GEMINI_EXTRACTION_MODEL` (`gemini-2.5-flash`) for multimodal payslip + bank feed evidence extraction, and `GEMINI_CHAT_MODEL` (`gemini-2.5-flash-lite`) for bounded customer Q&A.)*
+*(Inside the TracePD Python application runtime itself when calling the Gemini API via `google-genai`: use `GEMINI_EXTRACTION_MODEL=gemini-2.5-flash` for multimodal payslip + bank feed extraction, and `GEMINI_CHAT_MODEL=gemini-2.5-flash-lite` for bounded customer Q&A.)*
 
 ---
 
