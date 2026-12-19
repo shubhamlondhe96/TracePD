@@ -15,5 +15,6 @@ __pycache__
 .ruff_cache
 .mypy_cache
 tests
+docs
 TRACEPD_Pitch_Deck.pdf
 .DS_Store

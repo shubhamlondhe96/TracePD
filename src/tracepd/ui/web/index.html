@@ -7,6 +7,33 @@
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="ico-doc-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="8" y1="13" x2="16" y2="13"/>
+      <line x1="8" y1="17" x2="13" y2="17"/>
+    </symbol>
+    <symbol id="ico-user-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M8 10h8M8 13h5"/>
+    </symbol>
+    <symbol id="ico-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 22 7 12 2"/>
+      <line x1="6" y1="11" x2="6" y2="17"/>
+      <line x1="10" y1="11" x2="10" y2="17"/>
+      <line x1="14" y1="11" x2="14" y2="17"/>
+      <line x1="18" y1="11" x2="18" y2="17"/>
+      <line x1="3" y1="21" x2="21" y2="21"/>
+    </symbol>
+    <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+      <line x1="3" y1="20" x2="21" y2="20"/>
+    </symbol>
+  </svg>
+
   <!-- Balanced Two-Deck Header (Logo Left, Controls Right, Centered 4-Role Bar Below) -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -38,18 +65,26 @@
 
       <nav class="journey-nav" aria-label="Role Views">
         <button type="button" class="journey-step active" data-screen="apply" id="nav-apply">
-          <span class="step-num">1</span> <span id="i18n-nav-1">Loan Application</span>
+          <span class="step-num">1</span>
+          <svg width="15" height="15" class="nav-ico"><use href="#ico-doc-ai"/></svg>
+          <span id="i18n-nav-1">Loan Application</span>
         </button>
         <button type="button" class="journey-step locked-hint" data-screen="customer" id="nav-customer">
-          <span class="step-num">2</span> <span id="i18n-nav-2">Customer View</span>
+          <span class="step-num">2</span>
+          <svg width="15" height="15" class="nav-ico"><use href="#ico-user-chat"/></svg>
+          <span id="i18n-nav-2">Customer View</span>
           <span class="lock-dot" id="chat-unlock-badge">Apply first</span>
           <span class="notif-pill" id="cust-notif-pill" style="display:none;">Plan A!</span>
         </button>
         <button type="button" class="journey-step" data-screen="officer" id="nav-officer">
-          <span class="step-num">3</span> <span id="i18n-nav-3">Bank Officer View</span>
+          <span class="step-num">3</span>
+          <svg width="15" height="15" class="nav-ico"><use href="#ico-bank"/></svg>
+          <span id="i18n-nav-3">Bank Officer View</span>
         </button>
         <button type="button" class="journey-step" data-screen="governance" id="nav-governance">
-          <span class="step-num">4</span> <span id="i18n-nav-4">Model Validator View</span>
+          <span class="step-num">4</span>
+          <svg width="15" height="15" class="nav-ico"><use href="#ico-chart"/></svg>
+          <span id="i18n-nav-4">Model Validator View</span>
         </button>
       </nav>
     </div>
