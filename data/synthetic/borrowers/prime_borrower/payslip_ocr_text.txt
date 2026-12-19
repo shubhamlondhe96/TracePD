@@ -1,0 +1,15 @@
+AstraCore Technologies Pvt Ltd — MONTHLY SALARY SLIP
+Pay Period: November 2026
+--------------------------------------------------------------
+Employee Name : Aarav Kulkarni      Employee ID : EMP-40821
+PAN           : ABCDE1234F          Bank A/C    : 004201558921
+--------------------------------------------------------------
+EARNINGS (INR)                        DEDUCTIONS (INR)
+Basic Salary      :     50,000        Provident Fund :    4,500
+House Rent Allow. :     22,000        Prof. / TDS Tax:    4,000
+Special Allowance :     21,500
+--------------------------------------------------------------
+Gross Earnings    :     93,500        Total Deduct.  :    8,500
+==============================================================
+NET SALARY PAYABLE (INR): 85,000
+==============================================================

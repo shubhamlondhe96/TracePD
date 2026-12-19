@@ -1,0 +1,21 @@
+{
+  "application_id": "APP-PRIME-001",
+  "archetype": "prime_borrower",
+  "applicant_contact": {
+    "full_name": "Aarav Kulkarni",
+    "pan": "ABCDE1234F",
+    "aadhaar": "4829 1938 7742",
+    "phone": "+91-9876543210",
+    "email": "aarav.kulkarni@example.com"
+  },
+  "features": {
+    "application_id": "APP-PRIME-001",
+    "age_years": 33,
+    "employment_tenure_months": 48,
+    "declared_monthly_net_income_inr": 85000.0,
+    "declared_existing_emi_inr": 8000.0,
+    "requested_loan_amount_inr": 300000.0,
+    "requested_tenure_months": 36,
+    "prior_delinquencies_12m": 0
+  }
+}

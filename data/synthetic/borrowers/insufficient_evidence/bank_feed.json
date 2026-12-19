@@ -1,0 +1,32 @@
+{
+  "account_holder_pan": "LMNOP4321K",
+  "account_number": "001122334455",
+  "ifsc": "SBIN0009876",
+  "statement_months": 1.0,
+  "transactions": [
+    {
+      "txn_id": "TXN-IE-101",
+      "date": "2026-11-02",
+      "narration": "NEFT/SBIN0009876/SALARY CREDIT/ZENITH RETAIL/AC 001122334455",
+      "amount_inr": 44000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 48500.0
+    },
+    {
+      "txn_id": "TXN-IE-102",
+      "date": "2026-11-14",
+      "narration": "UPI/9988776655@oksbi/RENTAL PAYMENT",
+      "amount_inr": 16000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 32500.0
+    },
+    {
+      "txn_id": "TXN-IE-103",
+      "date": "2026-11-28",
+      "narration": "ATM CASH WITHDRAWAL",
+      "amount_inr": 9000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 23500.0
+    }
+  ]
+}

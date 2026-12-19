@@ -1,0 +1,96 @@
+{
+  "account_holder_pan": "ABCDE1234F",
+  "account_number": "004201558921",
+  "ifsc": "HDFC0001234",
+  "statement_months": 3.0,
+  "transactions": [
+    {
+      "txn_id": "TXN-PR-101",
+      "date": "2026-09-01",
+      "narration": "NEFT/HDFC0001234/SALARY SEP/ASTRACORE TECH/AC 004201558921",
+      "amount_inr": 85000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 124500.0
+    },
+    {
+      "txn_id": "TXN-PR-102",
+      "date": "2026-09-05",
+      "narration": "ACH-DR-HDFC AUTO LOAN EMI-AC 004201558921",
+      "amount_inr": 8000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 116500.0
+    },
+    {
+      "txn_id": "TXN-PR-103",
+      "date": "2026-09-14",
+      "narration": "UPI/9876543210@okaxis/RENT AND GROCERIES",
+      "amount_inr": 32000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 84500.0
+    },
+    {
+      "txn_id": "TXN-PR-104",
+      "date": "2026-09-25",
+      "narration": "POS DEBIT UTILITY & ELECTRICITY BILL",
+      "amount_inr": 6500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 78000.0
+    },
+    {
+      "txn_id": "TXN-PR-201",
+      "date": "2026-10-01",
+      "narration": "NEFT/HDFC0001234/SALARY OCT/ASTRACORE TECH/AC 004201558921",
+      "amount_inr": 85000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 163000.0
+    },
+    {
+      "txn_id": "TXN-PR-202",
+      "date": "2026-10-05",
+      "narration": "ACH-DR-HDFC AUTO LOAN EMI-AC 004201558921",
+      "amount_inr": 8000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 155000.0
+    },
+    {
+      "txn_id": "TXN-PR-203",
+      "date": "2026-10-15",
+      "narration": "UPI/9876543210@okaxis/HOUSEHOLD LIVING EXP",
+      "amount_inr": 35000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 120000.0
+    },
+    {
+      "txn_id": "TXN-PR-301",
+      "date": "2026-11-01",
+      "narration": "NEFT/HDFC0001234/SALARY NOV/ASTRACORE TECH/AC 004201558921",
+      "amount_inr": 85000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 205000.0
+    },
+    {
+      "txn_id": "TXN-PR-302",
+      "date": "2026-11-05",
+      "narration": "ACH-DR-HDFC AUTO LOAN EMI-AC 004201558921",
+      "amount_inr": 8000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 197000.0
+    },
+    {
+      "txn_id": "TXN-PR-303",
+      "date": "2026-11-18",
+      "narration": "UPI/9876543210@okaxis/RENT AND LIVING",
+      "amount_inr": 34000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 163000.0
+    },
+    {
+      "txn_id": "TXN-PR-304",
+      "date": "2026-11-28",
+      "narration": "SIP MUTUAL FUND INVESTMENT",
+      "amount_inr": 10000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 153000.0
+    }
+  ]
+}

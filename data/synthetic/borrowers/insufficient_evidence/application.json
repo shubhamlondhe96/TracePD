@@ -1,0 +1,21 @@
+{
+  "application_id": "APP-INSUFF-003",
+  "archetype": "insufficient_evidence",
+  "applicant_contact": {
+    "full_name": "Meera Nair",
+    "pan": "LMNOP4321K",
+    "aadhaar": "7731 5520 1198",
+    "phone": "+91-9988776655",
+    "email": "meera.nair@example.com"
+  },
+  "features": {
+    "application_id": "APP-INSUFF-003",
+    "age_years": 27,
+    "employment_tenure_months": 14,
+    "declared_monthly_net_income_inr": 44000.0,
+    "declared_existing_emi_inr": 0.0,
+    "requested_loan_amount_inr": 200000.0,
+    "requested_tenure_months": 24,
+    "prior_delinquencies_12m": 0
+  }
+}

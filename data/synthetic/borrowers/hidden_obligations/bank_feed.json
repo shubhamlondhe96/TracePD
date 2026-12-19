@@ -1,0 +1,128 @@
+{
+  "account_holder_pan": "PQRSX6789Z",
+  "account_number": "009988776655",
+  "ifsc": "ICIC0004321",
+  "statement_months": 3.0,
+  "transactions": [
+    {
+      "txn_id": "TXN-HO-101",
+      "date": "2026-09-01",
+      "narration": "NEFT/ICIC0004321/SALARY SEP/METROGRID LOGISTICS/AC 009988776655",
+      "amount_inr": 60000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 63200.0
+    },
+    {
+      "txn_id": "TXN-HO-102",
+      "date": "2026-09-03",
+      "narration": "ACH-DR-BAJAJ TWO WHEELER DECLARED EMI",
+      "amount_inr": 5000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 58200.0
+    },
+    {
+      "txn_id": "TXN-HO-104",
+      "date": "2026-09-05",
+      "narration": "NACH-DR-QUICKFIN NBFC PERSONAL LOAN EMI-998812",
+      "amount_inr": 9500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 48700.0
+    },
+    {
+      "txn_id": "TXN-HO-109",
+      "date": "2026-09-12",
+      "narration": "AUTOPAY-SNAPMINT BNPL EMI INSTALLMENT",
+      "amount_inr": 6500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 42200.0
+    },
+    {
+      "txn_id": "TXN-HO-115",
+      "date": "2026-09-24",
+      "narration": "UPI/9123456789@ybl/RENT AND HOUSEHOLD",
+      "amount_inr": 39500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 2700.0
+    },
+    {
+      "txn_id": "TXN-HO-201",
+      "date": "2026-10-01",
+      "narration": "NEFT/ICIC0004321/SALARY OCT/METROGRID LOGISTICS/AC 009988776655",
+      "amount_inr": 60000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 62700.0
+    },
+    {
+      "txn_id": "TXN-HO-202",
+      "date": "2026-10-03",
+      "narration": "ACH-DR-BAJAJ TWO WHEELER DECLARED EMI",
+      "amount_inr": 5000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 57700.0
+    },
+    {
+      "txn_id": "TXN-HO-204",
+      "date": "2026-10-05",
+      "narration": "NACH-DR-QUICKFIN NBFC PERSONAL LOAN EMI-998812",
+      "amount_inr": 9500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 48200.0
+    },
+    {
+      "txn_id": "TXN-HO-209",
+      "date": "2026-10-12",
+      "narration": "AUTOPAY-SNAPMINT BNPL EMI INSTALLMENT",
+      "amount_inr": 6500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 41700.0
+    },
+    {
+      "txn_id": "TXN-HO-215",
+      "date": "2026-10-26",
+      "narration": "UPI/9123456789@ybl/RENT AND BILLS",
+      "amount_inr": 39300.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 2400.0
+    },
+    {
+      "txn_id": "TXN-HO-301",
+      "date": "2026-11-01",
+      "narration": "NEFT/ICIC0004321/SALARY NOV/METROGRID LOGISTICS/AC 009988776655",
+      "amount_inr": 60000.0,
+      "direction": "CREDIT",
+      "balance_after_inr": 62400.0
+    },
+    {
+      "txn_id": "TXN-HO-302",
+      "date": "2026-11-03",
+      "narration": "ACH-DR-BAJAJ TWO WHEELER DECLARED EMI",
+      "amount_inr": 5000.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 57400.0
+    },
+    {
+      "txn_id": "TXN-HO-304",
+      "date": "2026-11-05",
+      "narration": "NACH-DR-QUICKFIN NBFC PERSONAL LOAN EMI-998812",
+      "amount_inr": 9500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 47900.0
+    },
+    {
+      "txn_id": "TXN-HO-309",
+      "date": "2026-11-12",
+      "narration": "AUTOPAY-SNAPMINT BNPL EMI INSTALLMENT",
+      "amount_inr": 6500.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 41400.0
+    },
+    {
+      "txn_id": "TXN-HO-315",
+      "date": "2026-11-27",
+      "narration": "UPI/9123456789@ybl/MONTHLY EXPENSES",
+      "amount_inr": 39100.0,
+      "direction": "DEBIT",
+      "balance_after_inr": 2300.0
+    }
+  ]
+}

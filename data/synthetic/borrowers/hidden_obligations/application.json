@@ -1,0 +1,21 @@
+{
+  "application_id": "APP-HIDDEN-002",
+  "archetype": "hidden_obligations",
+  "applicant_contact": {
+    "full_name": "Rohan Deshmukh",
+    "pan": "PQRSX6789Z",
+    "aadhaar": "6612 8834 9012",
+    "phone": "+91-9123456789",
+    "email": "rohan.deshmukh@example.com"
+  },
+  "features": {
+    "application_id": "APP-HIDDEN-002",
+    "age_years": 29,
+    "employment_tenure_months": 18,
+    "declared_monthly_net_income_inr": 60000.0,
+    "declared_existing_emi_inr": 5000.0,
+    "requested_loan_amount_inr": 450000.0,
+    "requested_tenure_months": 36,
+    "prior_delinquencies_12m": 0
+  }
+}

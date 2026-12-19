@@ -1,0 +1,428 @@
+{
+  "model_version": "scorecard-v1.0",
+  "algorithm": "Monotonic WOE + LogisticRegression + Sigmoid (Platt) Calibration",
+  "selected_features": [
+    "age_years",
+    "employment_tenure_months",
+    "prior_delinquencies_12m",
+    "effective_foir",
+    "undisclosed_emi_ratio",
+    "min_balance_buffer_ratio"
+  ],
+  "intercept": -2.57698,
+  "logistic_coefficients": {
+    "age_years": 0.78185,
+    "employment_tenure_months": 1.00378,
+    "prior_delinquencies_12m": 0.91573,
+    "effective_foir": 0.78821,
+    "undisclosed_emi_ratio": 0.63066,
+    "min_balance_buffer_ratio": 0.90775
+  },
+  "iv_summary": [
+    {
+      "feature": "effective_foir",
+      "iv": 0.180085,
+      "iv_flag": "selected",
+      "direction": "increasing",
+      "n_bins": 5,
+      "bad_rates": [
+        0.036145,
+        0.050201,
+        0.062437,
+        0.082495,
+        0.126761
+      ],
+      "woe_values": [
+        -0.682335,
+        -0.346752,
+        -0.126908,
+        0.176826,
+        0.651565
+      ]
+    },
+    {
+      "feature": "min_balance_buffer_ratio",
+      "iv": 0.121372,
+      "iv_flag": "selected",
+      "direction": "decreasing",
+      "n_bins": 5,
+      "bad_rates": [
+        0.098196,
+        0.084677,
+        0.077465,
+        0.046278,
+        0.036217
+      ],
+      "woe_values": [
+        0.366336,
+        0.205028,
+        0.103347,
+        -0.43054,
+        -0.680252
+      ]
+    },
+    {
+      "feature": "undisclosed_emi_ratio",
+      "iv": 0.091704,
+      "iv_flag": "selected",
+      "direction": "increasing",
+      "n_bins": 3,
+      "bad_rates": [
+        0.058163,
+        0.070342,
+        0.1167
+      ],
+      "woe_values": [
+        -0.201372,
+        0.010057,
+        0.56249
+      ]
+    },
+    {
+      "feature": "prior_delinquencies_12m",
+      "iv": 0.082816,
+      "iv_flag": "selected",
+      "direction": "increasing",
+      "n_bins": 2,
+      "bad_rates": [
+        0.0601,
+        0.110733
+      ],
+      "woe_values": [
+        -0.165218,
+        0.504724
+      ]
+    },
+    {
+      "feature": "employment_tenure_months",
+      "iv": 0.075406,
+      "iv_flag": "selected",
+      "direction": "decreasing",
+      "n_bins": 4,
+      "bad_rates": [
+        0.083888,
+        0.069388,
+        0.061265,
+        0.037113
+      ],
+      "woe_values": [
+        0.189851,
+        -0.005721,
+        -0.137471,
+        -0.65272
+      ]
+    },
+    {
+      "feature": "age_years",
+      "iv": 0.032613,
+      "iv_flag": "selected",
+      "direction": "decreasing",
+      "n_bins": 3,
+      "bad_rates": [
+        0.088176,
+        0.073733,
+        0.054922
+      ],
+      "woe_values": [
+        0.253194,
+        0.052483,
+        -0.257406
+      ]
+    },
+    {
+      "feature": "income_stability_cv",
+      "iv": 0.015064,
+      "iv_flag": "weak",
+      "direction": "increasing",
+      "n_bins": 3,
+      "bad_rates": [
+        0.053892,
+        0.07047,
+        0.077621
+      ],
+      "woe_values": [
+        -0.268975,
+        0.003995,
+        0.109908
+      ]
+    }
+  ],
+  "metrics": {
+    "train": {
+      "n_samples": 2983,
+      "mean_predicted_pd": 0.07041,
+      "observed_default_rate": 0.07006,
+      "roc_auc": 0.69578,
+      "gini": 0.39156,
+      "ks_statistic": 0.29527,
+      "brier_score": 0.06285,
+      "mean_decile_calibration_gap": 0.00779,
+      "calibration_by_risk_band": [
+        {
+          "risk_band": "LOW",
+          "count": 1507,
+          "mean_predicted_pd": 0.03926,
+          "observed_default_rate": 0.0365
+        },
+        {
+          "risk_band": "MEDIUM",
+          "count": 1130,
+          "mean_predicted_pd": 0.08365,
+          "observed_default_rate": 0.08142
+        },
+        {
+          "risk_band": "HIGH",
+          "count": 346,
+          "mean_predicted_pd": 0.16286,
+          "observed_default_rate": 0.17919
+        }
+      ],
+      "decile_calibration_table": [
+        {
+          "decile": 1,
+          "count": 299,
+          "mean_predicted_pd": 0.02115,
+          "observed_default_rate": 0.01672
+        },
+        {
+          "decile": 2,
+          "count": 298,
+          "mean_predicted_pd": 0.03141,
+          "observed_default_rate": 0.02349
+        },
+        {
+          "decile": 3,
+          "count": 298,
+          "mean_predicted_pd": 0.03909,
+          "observed_default_rate": 0.03691
+        },
+        {
+          "decile": 4,
+          "count": 298,
+          "mean_predicted_pd": 0.04768,
+          "observed_default_rate": 0.05369
+        },
+        {
+          "decile": 5,
+          "count": 299,
+          "mean_predicted_pd": 0.05596,
+          "observed_default_rate": 0.04348
+        },
+        {
+          "decile": 6,
+          "count": 298,
+          "mean_predicted_pd": 0.0648,
+          "observed_default_rate": 0.0604
+        },
+        {
+          "decile": 7,
+          "count": 298,
+          "mean_predicted_pd": 0.07453,
+          "observed_default_rate": 0.0906
+        },
+        {
+          "decile": 8,
+          "count": 298,
+          "mean_predicted_pd": 0.08945,
+          "observed_default_rate": 0.08725
+        },
+        {
+          "decile": 9,
+          "count": 298,
+          "mean_predicted_pd": 0.11109,
+          "observed_default_rate": 0.10403
+        },
+        {
+          "decile": 10,
+          "count": 299,
+          "mean_predicted_pd": 0.16884,
+          "observed_default_rate": 0.18395
+        }
+      ]
+    },
+    "calibration": {
+      "n_samples": 990,
+      "mean_predicted_pd": 0.06972,
+      "observed_default_rate": 0.0697,
+      "roc_auc": 0.68334,
+      "gini": 0.36668,
+      "ks_statistic": 0.33145,
+      "brier_score": 0.06324,
+      "mean_decile_calibration_gap": 0.01655,
+      "calibration_by_risk_band": [
+        {
+          "risk_band": "LOW",
+          "count": 501,
+          "mean_predicted_pd": 0.03899,
+          "observed_default_rate": 0.03593
+        },
+        {
+          "risk_band": "MEDIUM",
+          "count": 365,
+          "mean_predicted_pd": 0.08272,
+          "observed_default_rate": 0.09589
+        },
+        {
+          "risk_band": "HIGH",
+          "count": 124,
+          "mean_predicted_pd": 0.15563,
+          "observed_default_rate": 0.12903
+        }
+      ],
+      "decile_calibration_table": [
+        {
+          "decile": 1,
+          "count": 99,
+          "mean_predicted_pd": 0.02039,
+          "observed_default_rate": 0.0101
+        },
+        {
+          "decile": 2,
+          "count": 99,
+          "mean_predicted_pd": 0.03125,
+          "observed_default_rate": 0.0303
+        },
+        {
+          "decile": 3,
+          "count": 99,
+          "mean_predicted_pd": 0.03924,
+          "observed_default_rate": 0.05051
+        },
+        {
+          "decile": 4,
+          "count": 99,
+          "mean_predicted_pd": 0.04727,
+          "observed_default_rate": 0.0404
+        },
+        {
+          "decile": 5,
+          "count": 99,
+          "mean_predicted_pd": 0.05559,
+          "observed_default_rate": 0.05051
+        },
+        {
+          "decile": 6,
+          "count": 99,
+          "mean_predicted_pd": 0.0647,
+          "observed_default_rate": 0.0404
+        },
+        {
+          "decile": 7,
+          "count": 99,
+          "mean_predicted_pd": 0.07437,
+          "observed_default_rate": 0.06061
+        },
+        {
+          "decile": 8,
+          "count": 99,
+          "mean_predicted_pd": 0.08904,
+          "observed_default_rate": 0.13131
+        },
+        {
+          "decile": 9,
+          "count": 99,
+          "mean_predicted_pd": 0.11234,
+          "observed_default_rate": 0.14141
+        },
+        {
+          "decile": 10,
+          "count": 99,
+          "mean_predicted_pd": 0.16306,
+          "observed_default_rate": 0.14141
+        }
+      ]
+    },
+    "test": {
+      "n_samples": 1027,
+      "mean_predicted_pd": 0.06848,
+      "observed_default_rate": 0.06621,
+      "roc_auc": 0.72152,
+      "gini": 0.44305,
+      "ks_statistic": 0.33498,
+      "brier_score": 0.05952,
+      "mean_decile_calibration_gap": 0.0154,
+      "calibration_by_risk_band": [
+        {
+          "risk_band": "LOW",
+          "count": 523,
+          "mean_predicted_pd": 0.0382,
+          "observed_default_rate": 0.02677
+        },
+        {
+          "risk_band": "MEDIUM",
+          "count": 397,
+          "mean_predicted_pd": 0.08394,
+          "observed_default_rate": 0.09068
+        },
+        {
+          "risk_band": "HIGH",
+          "count": 107,
+          "mean_predicted_pd": 0.15912,
+          "observed_default_rate": 0.16822
+        }
+      ],
+      "decile_calibration_table": [
+        {
+          "decile": 1,
+          "count": 103,
+          "mean_predicted_pd": 0.02049,
+          "observed_default_rate": 0.00971
+        },
+        {
+          "decile": 2,
+          "count": 103,
+          "mean_predicted_pd": 0.03018,
+          "observed_default_rate": 0.00971
+        },
+        {
+          "decile": 3,
+          "count": 102,
+          "mean_predicted_pd": 0.0375,
+          "observed_default_rate": 0.0
+        },
+        {
+          "decile": 4,
+          "count": 103,
+          "mean_predicted_pd": 0.04584,
+          "observed_default_rate": 0.05825
+        },
+        {
+          "decile": 5,
+          "count": 103,
+          "mean_predicted_pd": 0.05514,
+          "observed_default_rate": 0.05825
+        },
+        {
+          "decile": 6,
+          "count": 102,
+          "mean_predicted_pd": 0.06427,
+          "observed_default_rate": 0.06863
+        },
+        {
+          "decile": 7,
+          "count": 103,
+          "mean_predicted_pd": 0.07402,
+          "observed_default_rate": 0.07767
+        },
+        {
+          "decile": 8,
+          "count": 102,
+          "mean_predicted_pd": 0.08844,
+          "observed_default_rate": 0.06863
+        },
+        {
+          "decile": 9,
+          "count": 103,
+          "mean_predicted_pd": 0.10822,
+          "observed_default_rate": 0.13592
+        },
+        {
+          "decile": 10,
+          "count": 103,
+          "mean_predicted_pd": 0.16055,
+          "observed_default_rate": 0.17476
+        }
+      ]
+    }
+  }
+}
