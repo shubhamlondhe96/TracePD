@@ -1,0 +1,54 @@
+# TracePD Deterministic Credit Policy Configuration
+# All thresholds here are applied strictly by src/tracepd/decision/ (never by LLM).
+
+policy_version: "1.0.0"
+
+evidence_validation:
+  min_payslip_confidence: 0.75          # Below this -> route to MANUAL_REVIEW (no guessed decision)
+  min_bank_statement_months: 3          # Thin bank history -> route to MANUAL_REVIEW
+  max_salary_mismatch_pct: 0.12         # Declared/Payslip net pay vs Bank salary credit tolerance (12%)
+
+eligibility_gates:
+  min_age_years: 21
+  max_age_years: 65
+  min_monthly_net_income_inr: 20000
+  min_employment_tenure_months: 6
+
+affordability:
+  max_foir: 0.50                        # Fixed Obligation to Income Ratio cap (50% of verified net income)
+  benchmark_annual_interest_rate: 0.135 # 13.5% p.a. illustrative personal loan rate for EMI calculation
+
+pd_thresholds:
+  # Calibrated 12-month Probability of Default cutoffs
+  auto_pass_max_pd: 0.06                # <= 6.0% PD -> eligible if policy & FOIR pass
+  review_max_pd: 0.12                   # 6.0% - 12.0% PD -> route to Credit Officer review
+  # > 12.0% PD -> decline with counterfactual path forward
+
+reason_codes:
+  RC_DOC_UNREADABLE:
+    officer_label: "Payslip extraction confidence below threshold or unreadable document"
+    customer_message: "We could not clearly read parts of your payslip. Please upload a clearer PDF or image so we can review your application."
+  RC_THIN_BANK_HISTORY:
+    officer_label: "Insufficient bank transaction history (< 3 months)"
+    customer_message: "We need at least 3 months of recent bank statement transactions to verify regular cash flow."
+  RC_INCOME_MISMATCH:
+    officer_label: "Discrepancy between payslip net salary and bank salary credits (>12%)"
+    customer_message: "Your payslip net salary and bank salary credits did not match closely enough for automatic verification, so a specialist will review your documents."
+  RC_HIDDEN_OBLIGATIONS:
+    officer_label: "Undisclosed recurring EMI-like debits detected in bank feed"
+    customer_message: "Recurring monthly repayments in your bank transactions leave less room for the requested loan installment."
+  RC_FOIR_EXCEEDED:
+    officer_label: "Post-loan Fixed Obligation to Income Ratio (FOIR) exceeds 50% policy cap"
+    customer_message: "The monthly installment for the requested amount is higher than what your current monthly cash flow comfortably supports."
+  RC_HIGH_STATISTICAL_PD:
+    officer_label: "Calibrated statistical PD exceeds policy threshold"
+    customer_message: "Based on overall cash-flow stability and repayment buffer, we cannot offer the requested terms right now."
+  RC_BORDERLINE_PD_REVIEW:
+    officer_label: "Calibrated statistical PD in manual review band"
+    customer_message: "Your application has been routed to a credit specialist for a closer look."
+
+what_if_levers:
+  allow_loan_amount_reduction: true
+  min_viable_loan_amount_inr: 25000
+  allow_tenure_extension_months: [12, 24, 36, 48]
+  allow_obligation_closure_simulation: true

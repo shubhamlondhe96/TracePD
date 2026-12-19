@@ -1,0 +1,33 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets (never commit keys or unmasked PII)
+.env
+.env.*
+!.env.example
+
+# Build / packaging
+dist/
+build/
+*.egg-info/
+
+# Trained model binaries & local run outputs (keep metadata/schemas tracked)
+models/*.joblib
+models/*.pkl
+artifacts/reports/*.html
+artifacts/reports/*.json
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
