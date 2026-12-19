@@ -122,6 +122,13 @@ class TracePDScorecard:
         X_train_woe = self.binner.transform(train_df[self.features_], self.features_)
         self.logreg.fit(X_train_woe, train_df[target_col].astype(int))
 
+        # Enforce strict positive-slope WOE invariant under potential multicollinearity
+        while len(self.features_) > 1 and np.any(self.logreg.coef_[0] <= 0.0):
+            worst_idx = int(np.argmin(self.logreg.coef_[0]))
+            self.features_.pop(worst_idx)
+            X_train_woe = self.binner.transform(train_df[self.features_], self.features_)
+            self.logreg.fit(X_train_woe, train_df[target_col].astype(int))
+
         X_cal_woe = self.binner.transform(cal_df[self.features_], self.features_)
         self.calibrator = CalibratedClassifierCV(
             estimator=FrozenEstimator(self.logreg),

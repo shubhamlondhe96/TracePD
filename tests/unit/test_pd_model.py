@@ -75,3 +75,15 @@ def test_prime_vs_hidden_obligations_pd_rank_ordering() -> None:
     assert prime_res.risk_band == "LOW"
     assert hidden_res.calibrated_pd > prime_res.calibrated_pd * 3.0
     assert hidden_res.risk_band in ("MEDIUM", "HIGH")
+
+
+def test_woe_nan_inputs_map_to_neutral_zero() -> None:
+    df = generate_historical_loan_book(n_samples=2000, random_seed=42)
+    sc = TracePDScorecard().fit_and_calibrate(
+        df[df["split"] == "train"], df[df["split"] == "calibration"]
+    )
+    import pandas as pd
+
+    nan_row = pd.DataFrame([{f: float("nan") for f in sc.features_}])
+    woe_out = sc.binner.transform(nan_row, sc.features_)
+    assert np.all(woe_out.to_numpy() == 0.0)

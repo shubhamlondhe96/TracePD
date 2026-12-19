@@ -15,8 +15,8 @@ from PIL import Image, ImageDraw
 # Ordered carefully so emails/UPI/IFSC/PAN run before generic digit patterns
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _UPI_RE = re.compile(r"\b[A-Za-z0-9._-]{3,}@[A-Za-z]{2,}\b")
-_PAN_RE = re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")
-_IFSC_RE = re.compile(r"\b[A-Z]{4}0[A-Z0-9]{6}\b")
+_PAN_RE = re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b", re.IGNORECASE)
+_IFSC_RE = re.compile(r"\b[A-Z]{4}0[A-Z0-9]{6}\b", re.IGNORECASE)
 _EMP_ID_RE = re.compile(r"\bEMP-[A-Z0-9]{3,10}\b", re.IGNORECASE)
 _PHONE_RE = re.compile(r"(?:\+91[\s-]?)?\b[6-9]\d{9}\b")
 _AADHAAR_GROUPED_RE = re.compile(r"\b\d{4}[\s-]\d{4}[\s-]\d{4}\b")

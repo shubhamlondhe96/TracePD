@@ -26,6 +26,13 @@ def test_pii_scrubber_masks_indian_identifiers_and_preserves_amounts() -> None:
     # Monetary amount must remain intact for financial analysis
     assert "85,000" in scrubbed
 
+    # Lowercase / mixed-case PAN & IFSC must also be scrubbed
+    mixed = "lowercase pan abcde1234f and ifsc hdfc0001234"
+    scrubbed_mixed = scrub_text(mixed)
+    assert not contains_unmasked_pii(scrubbed_mixed)
+    assert "abcde1234f" not in scrubbed_mixed
+    assert "hdfc0001234" not in scrubbed_mixed
+
 
 def test_all_canonical_bundles_and_evidence_reports_contain_zero_raw_pii() -> None:
     repo_root = Path(__file__).resolve().parents[2]

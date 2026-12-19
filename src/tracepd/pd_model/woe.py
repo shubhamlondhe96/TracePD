@@ -71,31 +71,45 @@ class MonotonicWOEBinner:
         y: np.ndarray,
         min_count: int,
     ) -> FeatureBinSpec:
-        corr, _ = spearmanr(x, y)
+        finite_mask = np.isfinite(x)
+        x_clean = x[finite_mask]
+        y_clean = y[finite_mask]
+        if len(x_clean) == 0:
+            return FeatureBinSpec(
+                feature=feature,
+                direction="increasing",
+                edges=[-np.inf, np.inf],
+                woe_values=[0.0],
+                bad_rates=[0.0],
+                bin_counts=[0],
+                iv=0.0,
+                iv_flag="weak",
+            )
+
+        corr, _ = spearmanr(x_clean, y_clean)
         direction: Literal["increasing", "decreasing"] = (
             "increasing" if (np.isnan(corr) or corr >= 0.0) else "decreasing"
         )
 
-        # Initial quantile interior cutpoints
+        # Initial quantile interior cutpoints on finite observations
         quantiles = np.linspace(0.0, 1.0, self.max_bins + 1)[1:-1]
-        interior = np.unique(np.quantile(x, quantiles))
+        interior = np.unique(np.nanquantile(x_clean, quantiles))
         interior = interior[np.isfinite(interior)]
         edges = np.concatenate(([-np.inf], interior, [np.inf]))
 
         # Step 1: Merge under-populated bins
         while len(edges) > 2:
-            counts, _, _ = self._bin_stats(x, y, edges)
+            counts, _, _ = self._bin_stats(x_clean, y_clean, edges)
             small_indices = np.where(counts < min_count)[0]
             if len(small_indices) == 0:
                 break
             idx = int(small_indices[0])
-            # Remove boundary between idx and neighbor
             remove_edge_idx = idx + 1 if idx < len(counts) - 1 else idx
             edges = np.delete(edges, remove_edge_idx)
 
         # Step 2: Merge adjacent bins until bad rates are strictly/weakly monotonic
         while len(edges) > 2:
-            counts, bads, _ = self._bin_stats(x, y, edges)
+            counts, bads, _ = self._bin_stats(x_clean, y_clean, edges)
             rates = (bads + self.smoothing) / (counts + 2.0 * self.smoothing)
             if direction == "increasing":
                 violations = np.where(np.diff(rates) < -1e-9)[0]
@@ -104,10 +118,9 @@ class MonotonicWOEBinner:
 
             if len(violations) == 0:
                 break
-            # Merge the first violating adjacent pair (bin v and v+1 share edge v+1)
             edges = np.delete(edges, int(violations[0]) + 1)
 
-        counts, bads, goods = self._bin_stats(x, y, edges)
+        counts, bads, goods = self._bin_stats(x_clean, y_clean, edges)
         n_bins = len(counts)
         total_bads = float(np.sum(bads))
         total_goods = float(np.sum(goods))
@@ -155,8 +168,11 @@ class MonotonicWOEBinner:
             x_arr = np.asarray(X[col], dtype=float)
             edges = np.asarray(spec.edges, dtype=float)
             woe_arr = np.asarray(spec.woe_values, dtype=float)
-            idx = np.clip(np.digitize(x_arr, edges[1:-1], right=True), 0, len(woe_arr) - 1)
-            out[col] = woe_arr[idx]
+            finite = np.isfinite(x_arr)
+            safe_x = np.where(finite, x_arr, 0.0)
+            idx = np.clip(np.digitize(safe_x, edges[1:-1], right=True), 0, len(woe_arr) - 1)
+            # Assign neutral portfolio-average WOE (0.0) to missing / non-finite inputs
+            out[col] = np.where(finite, woe_arr[idx], 0.0)
         return pd.DataFrame(out, index=X.index)
 
     def iv_summary(self) -> list[dict[str, object]]:

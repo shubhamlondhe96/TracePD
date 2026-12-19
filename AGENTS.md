@@ -23,7 +23,7 @@ Every task in this repository uses a dedicated model matched to its difficulty:
 | Task Type | Exact Model to Use | How to Execute in Antigravity |
 | :--- | :--- | :--- |
 | **1. Core Phases 1–4** (Synthetic cohort & fixtures, Statistical PD Engine `WOE/IV` + Logistic Regression + Calibration + `AUC`/`Gini`/`KS`/`Brier`, PII scrubber & Gemini extraction schemas, Deterministic Decision Engine FOIR + closed-form What-If solver, Guardrail/Math tests) | **Gemini 4 Carbon** *(Best reasoning & coding model)* | Execute directly in primary **Gemini 4 Carbon** session (or `invoke_subagent` with `Model: "inherit"` / `"pro"`). |
-| **2. Phase 5: API, UI & Chat Plumbing** (Multi-file FastAPI endpoints `src/tracepd/api/`, Dual-View Streamlit Workbench `src/tracepd/ui/`, Customer Chat plumbing `src/tracepd/chat/`) | **Gemini 4 Neon** *(Strong multi-file app & UI tier)* | Switch model selector to **Gemini 4 Neon** in Phase 5 (or `invoke_subagent` with `Model: "pro"`). |
+| **2. Phase 5: API, UI & Chat Plumbing** (Multi-file FastAPI endpoints `src/tracepd/api/`, Multi-Persona Fintech Web Application `src/tracepd/ui/web/`, Customer Chat plumbing `src/tracepd/chat/`) | **Gemini 4 Neon** *(Strong multi-file app & UI tier)* | Switch model selector to **Gemini 4 Neon** in Phase 5 (or `invoke_subagent` with `Model: "pro"`). |
 | **3. Plans & Documentation** (Living `PLAN.md`, `README.md`, `SKILLS.md`, docs updates) | **Gemini 4 Hydrogen** *(Fast execution tier)* | Delegate via `invoke_subagent` with `Model: "flash"`. |
 | **4. Git Operations & Trivial Cleanups** (`git status`, staging, conventional `git commit` checkpoints, comment/formatting tweaks) | **Flash-Lite** *(Lightest, fastest utility tier)* | Delegate via `invoke_subagent` with `Model: "flash_lite"`. |
 
@@ -72,7 +72,7 @@ TrancePD/
 │   ├── views/                       # Projections into CreditOfficerView and CustomerView
 │   ├── chat/                        # Grounded Customer Q&A assistant (strictly CustomerView-scoped)
 │   ├── api/                         # FastAPI service endpoints (Cloud Run ready)
-│   └── ui/                          # Clean dual-view demo workbench (Credit Officer | Customer)
+│   └── ui/                          # Multi-Persona Fintech Web Application (src/tracepd/ui/web/)
 └── tests/
     ├── guardrails/                  # PII leakage, CustomerView isolation & no-LLM-PD tests
     └── unit/                        # PD calibration, FOIR math & decision routing tests

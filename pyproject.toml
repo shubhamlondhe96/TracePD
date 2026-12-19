@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tracepd"
-version = "0.1.0"
+version = "0.2.0"
 description = "TracePD: Transparent Risk Assessment & Cash-flow Evidence for Probability of Default"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26.0",
+    "scipy>=1.12.0",
     "pandas>=2.2.0",
     "scikit-learn>=1.5.0",
     "joblib>=1.4.0",
@@ -22,7 +23,6 @@ dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.30.0",
     "python-multipart>=0.0.9",
-    "streamlit>=1.38.0",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +34,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+tracepd = ["ui/web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

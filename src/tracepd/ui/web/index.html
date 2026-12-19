@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TracePD — Smart Loan Application &amp; Cash-Flow Co-Pilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Balanced Two-Deck Header (Logo Left, Controls Right, Centered 4-Role Bar Below) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-main">
+        <div class="brand" id="brand-home" title="Start a New Loan Application">
+          <div class="brand-logo">₹</div>
+          <div>
+            <div class="brand-name">TracePD</div>
+            <div class="brand-tagline">Transparent Risk Assessment &amp; Cash-Flow Evidence</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <select id="global-lang" class="input-box" style="padding:6px 10px; font-size:12.5px; font-weight:600; width:auto;" title="Customer Language & Voice">
+            <option value="en">🌐 English</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="mr">🇮🇳 मराठी (Marathi)</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+          </select>
+          <div class="status-dot-pill">
+            <span class="dot" id="engine-dot"></span>
+            <span id="engine-label">Ready</span>
+          </div>
+          <button type="button" class="btn" id="btn-start-tour">🧭 Quick Tour</button>
+          <button type="button" class="btn" id="btn-open-key">🔑 API Key</button>
+        </div>
+      </div>
+
+      <nav class="journey-nav" aria-label="Role Views">
+        <button type="button" class="journey-step active" data-screen="apply" id="nav-apply">
+          <span class="step-num">1</span> <span id="i18n-nav-1">Loan Application</span>
+        </button>
+        <button type="button" class="journey-step locked-hint" data-screen="customer" id="nav-customer">
+          <span class="step-num">2</span> <span id="i18n-nav-2">Customer View</span>
+          <span class="lock-dot" id="chat-unlock-badge">Apply first</span>
+          <span class="notif-pill" id="cust-notif-pill" style="display:none;">Plan A!</span>
+        </button>
+        <button type="button" class="journey-step" data-screen="officer" id="nav-officer">
+          <span class="step-num">3</span> <span id="i18n-nav-3">Bank Officer View</span>
+        </button>
+        <button type="button" class="journey-step" data-screen="governance" id="nav-governance">
+          <span class="step-num">4</span> <span id="i18n-nav-4">Model Validator View</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Interactive First-Time Guided Tour -->
+    <section class="tour-card" id="tour-banner">
+      <div>
+        <span class="tour-step-pill" id="tour-step-label">Guided Tour · Step 1 of 4</span>
+        <div class="tour-title" id="tour-title">1. Enter Any Fresh Applicant Profile (or Pick a Quick Preset)</div>
+        <div class="tour-desc" id="tour-desc">
+          Type your own name, salary, and loan request to test a brand-new application (attach your own PDF/PNG/CSV files or auto-generate matching sample documents), then click Submit!
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn" id="btn-tour-prev" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2);">← Back</button>
+        <button class="btn btn-primary" id="btn-tour-next">Next Step →</button>
+        <button class="btn" id="btn-tour-close" style="background:transparent; color:#94a3b8; border:none;">Dismiss</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 1: GENUINE FRESH LOAN APPLICATION FORM
+         ============================================================ -->
+    <section class="screen active" id="screen-apply">
+      <div class="role-ribbon">
+        <span>📝 <strong>Active Persona: Loan Applicant</strong> — Submit a fresh application or test a demo borrower</span>
+        <span class="badge badge-emerald">🔒 PII Scrubbed Before AI</span>
+      </div>
+
+      <div class="apply-hero">
+        <div>
+          <div class="section-title" id="i18n-apply-title">Personal Loan Application</div>
+          <div class="section-sub" id="i18n-apply-sub">
+            Enter any new applicant profile below — upload your own payslip &amp; bank statement (PDF/PNG/JPG + JSON/CSV) or generate matching test documents on the fly. All personal IDs are masked before AI analysis.
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Demo Quick-Fill Strip (Starts on Fresh Custom Applicant!) -->
+      <div class="preset-bar">
+        <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">⚡ Mode:</span>
+        <button type="button" class="preset-chip active" data-preset="custom">✨ Fresh Custom Applicant</button>
+        <button type="button" class="preset-chip" data-preset="prime_borrower">Demo 1: Aarav (Prime Match)</button>
+        <button type="button" class="preset-chip" data-preset="hidden_obligations">Demo 2: Rohan (Hidden EMIs)</button>
+        <button type="button" class="preset-chip" data-preset="insufficient_evidence">Demo 3: Meera (Blurry Scan)</button>
+      </div>
+
+      <div id="apply-processing" class="card processing-card" style="display:none;">
+        <div class="section-title">Submitting &amp; Verifying Your Application...</div>
+        <div class="section-sub">Running TracePD's 4-layer guardrail pipeline</div>
+        <div class="step-check-list" id="processing-steps"></div>
+      </div>
+
+      <form class="apply-grid" id="fresh-loan-form">
+        <!-- Left Card: Applicant & Income Profile -->
+        <div class="card">
+          <div class="section-title" style="font-size:17px;">1. Applicant &amp; Monthly Cash-Flow</div>
+          <div class="section-sub" style="font-size:12.5px;">Enter any custom borrower details to test the model live</div>
+
+          <div class="field-stack">
+            <div class="field-box">
+              <label class="field-header" for="app-name"><span>Applicant Full Name (Auto-Masked Before AI)</span></label>
+              <input type="text" class="input-box" id="app-name" value="Vikram Mehta" placeholder="e.g., Priya Sharma" required />
+            </div>
+
+            <div class="two-inputs">
+              <div class="field-box">
+                <label class="field-header" for="app-age"><span>Age (Years)</span></label>
+                <input type="number" class="input-box" id="app-age" min="21" max="65" value="31" required />
+              </div>
+              <div class="field-box">
+                <label class="field-header" for="app-emp"><span>Job Tenure (Months)</span></label>
+                <input type="number" class="input-box" id="app-emp" min="1" max="360" value="30" required />
+              </div>
+            </div>
+
+            <div class="two-inputs">
+              <div class="field-box">
+                <label class="field-header" for="app-salary"><span>Monthly Net Salary (₹)</span></label>
+                <input type="number" class="input-box" id="app-salary" min="10000" max="2000000" step="any" value="75000" required />
+              </div>
+              <div class="field-box">
+                <label class="field-header" for="app-emi"><span>Existing Monthly EMIs (₹)</span></label>
+                <input type="number" class="input-box" id="app-emi" min="0" max="500000" step="any" value="5000" required />
+              </div>
+            </div>
+
+            <div class="field-box">
+              <label class="field-header" for="app-delinq"><span>Past-Due / Delinquencies in Last 12 Months</span></label>
+              <select class="input-box" id="app-delinq">
+                <option value="0" selected>0 — Clean Repayment History</option>
+                <option value="1">1 Past-Due Event</option>
+                <option value="2">2 Past-Due Events</option>
+                <option value="3">3+ Past-Due Events</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Loan Terms & Document Evidence -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="section-title" style="font-size:17px;">2. Loan Terms &amp; Supporting Documents</div>
+            <div class="section-sub" style="font-size:12.5px;">Choose loan amount, tenure, and attach or auto-generate documents</div>
+
+            <div class="field-stack">
+              <div class="two-inputs">
+                <div class="field-box">
+                  <label class="field-header" for="app-loan-num"><span>Loan Amount (₹)</span></label>
+                  <input type="number" class="input-box" id="app-loan-num" min="25000" max="2500000" step="any" value="350000" required />
+                </div>
+                <div class="field-box">
+                  <label class="field-header"><span>Estimated Monthly EMI</span></label>
+                  <div class="input-box" style="background:var(--brand-soft); border-color:var(--brand-border); color:var(--brand-dark); font-weight:800;" id="app-est-emi">
+                    ₹11,877/mo
+                  </div>
+                </div>
+              </div>
+
+              <input type="range" id="app-loan-slider" min="25000" max="1200000" step="1000" value="350000" />
+
+              <div class="field-box">
+                <div class="field-header"><span>Repayment Tenure</span><strong id="app-lbl-tenure">36 months</strong></div>
+                <div class="seg-pills" id="apply-tenure-pills">
+                  <button type="button" class="seg-pill" data-t="12">12m</button>
+                  <button type="button" class="seg-pill" data-t="24">24m</button>
+                  <button type="button" class="seg-pill active" data-t="36">36m</button>
+                  <button type="button" class="seg-pill" data-t="48">48m</button>
+                </div>
+              </div>
+
+              <!-- Document Source Selector -->
+              <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong style="font-size:13px;">📎 Payslip &amp; Bank Statement Evidence</strong>
+                  <a href="/api/demo/sample-bank-feed?archetype=hidden_obligations" download="sample_bank_feed.json" style="font-size:11.5px; color:var(--blue); font-weight:600;">⬇ Sample JSON</a>
+                </div>
+
+                <div class="two-inputs">
+                  <div class="field-box">
+                    <span style="font-size:11.5px; color:var(--text-muted);">Upload Payslip (PDF/PNG/JPG)</span>
+                    <input type="file" class="input-box" id="app-file-payslip" accept=".png,.jpg,.jpeg,.pdf" style="font-size:12px; padding:6px;" />
+                  </div>
+                  <div class="field-box">
+                    <span style="font-size:11.5px; color:var(--text-muted);">Upload Bank Statement (JSON/CSV)</span>
+                    <input type="file" class="input-box" id="app-file-feed" accept=".json,.csv" style="font-size:12px; padding:6px;" />
+                  </div>
+                </div>
+
+                <div class="field-box" id="auto-doc-mode-box">
+                  <span style="font-size:11.5px; color:var(--text-muted);">If no files uploaded above, auto-generate realistic test documents as:</span>
+                  <select class="input-box" id="app-auto-doc-mode" style="font-size:12.5px; padding:7px 10px;">
+                    <option value="clean" selected>✓ Clean Matching Payslip + 3-Month Bank Statement</option>
+                    <option value="hidden_emi">⚠️ Include Undisclosed BNPL/NBFC Auto-Debit in Bank Feed</option>
+                    <option value="blurry_docs">📷 Blurry Unreadable Payslip + Thin 1-Month History</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; flex-direction:column; gap:6px;">
+            <button type="submit" class="btn btn-primary btn-lg" id="i18n-btn-submit" style="width:100%;">
+              ✨ Submit Loan Application →
+            </button>
+            <div style="text-align:center; font-size:11.5px; color:var(--text-muted);">
+              PAN, Aadhaar &amp; Account IDs are scrubbed before AI · Opens your Customer Portal &amp; Chat
+            </div>
+          </div>
+        </form>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2: CUSTOMER VIEW, PLAN-A OFFERS, RE-UPLOAD & VOICE CHAT
+         ============================================================ -->
+    <section class="screen" id="screen-customer">
+      <div class="role-ribbon">
+        <span>👤 <strong>Active Persona: Customer View</strong> — Plain-language status, ways forward &amp; voice chat only</span>
+        <span class="badge badge-blue">🛡️ Zero PD / Internal Rules Shown</span>
+      </div>
+
+      <!-- Customer's Own Submitted Loan Request Summary -->
+      <div class="cust-loan-strip">
+        <div class="cust-loan-item">
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;" id="i18n-lbl-applicant">APPLICANT</span>
+          <strong style="font-size:16px;" id="cust-strip-name">—</strong>
+        </div>
+        <div class="cust-loan-item">
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;" id="i18n-lbl-reqloan">REQUESTED LOAN &amp; TENURE</span>
+          <strong style="font-size:16px;" id="cust-strip-loan">—</strong>
+        </div>
+        <div class="cust-loan-item">
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;" id="i18n-lbl-estemi">ESTIMATED MONTHLY INSTALLMENT</span>
+          <strong style="font-size:16px; color:var(--brand-dark);" id="cust-strip-emi">—</strong>
+        </div>
+      </div>
+
+      <!-- Spotlight Card when Bank Officer Sends Plan A Offer or Message! -->
+      <div class="offer-spotlight" id="cust-bank-offer-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="badge badge-emerald">🎉 Official Update From Credit Team — Plan A Offer</span>
+          <button type="button" class="voice-btn" id="btn-speak-offer">🔊 Listen</button>
+        </div>
+        <div style="font-size:16px; font-weight:800; color:var(--text-main);" id="cust-offer-title">Personalized Loan Offer Ready</div>
+        <div style="font-size:14px; color:var(--text-body);" id="cust-offer-body"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="btn btn-primary" id="btn-accept-bank-offer">✅ Accept Plan A Offer</button>
+          <button type="button" class="btn" id="btn-ask-about-offer">💬 Ask Assistant About This Offer</button>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div class="status-banner approve" id="cust-banner">
+        <div style="max-width:680px;">
+          <span class="badge badge-emerald" id="cust-app-pill" style="margin-bottom:8px; display:inline-block;">Application Submitted</span>
+          <div class="section-title" id="cust-headline">Ready for Final Credit Verification</div>
+          <p class="section-sub" id="cust-summary" style="color:var(--text-body); margin-top:6px;"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="voice-btn" id="btn-speak-summary" title="Read assessment aloud in selected language">🔊 Read Aloud</button>
+          <button type="button" class="btn" id="btn-toggle-reupload">📎 Upload Documents</button>
+          <button type="button" class="btn" id="btn-edit-application">← New / Edit Application</button>
+          <button type="button" class="btn" id="btn-inspect-json">{ } Privacy Proof</button>
+        </div>
+      </div>
+
+      <div id="cust-json-proof" class="json-box" style="display:none;"></div>
+
+      <!-- Inline Customer Document Re-Upload Box (Auto-Opens on MANUAL_REVIEW or Officer Doc Request!) -->
+      <div class="reupload-panel" id="cust-reupload-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px; color:#92400e;">📎 Upload Clearer Documents to Continue Review</strong>
+            <div style="font-size:12.5px; color:#78350f;">Your application was NOT rejected — upload a readable payslip &amp; 3-month bank statement to complete verification right now.</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-demo-instant-reupload">
+            ✨ 1-Click Demo: Submit Clear Payslip + 3m Statement
+          </button>
+        </div>
+        <div class="two-inputs">
+          <div class="field-box">
+            <span style="font-size:12px; font-weight:600;">New Payslip (PDF / PNG / JPG)</span>
+            <input type="file" class="input-box" id="reup-payslip" accept=".png,.jpg,.jpeg,.pdf" />
+          </div>
+          <div class="field-box">
+            <span style="font-size:12px; font-weight:600;">3+ Months Bank Statement (JSON / CSV)</span>
+            <input type="file" class="input-box" id="reup-feed" accept=".json,.csv" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span id="reup-feedback" style="font-size:12.5px; color:var(--rose);"></span>
+          <button type="button" class="btn btn-blue" id="btn-submit-reupload">📤 Upload &amp; Re-Check My Application</button>
+        </div>
+      </div>
+
+      <div class="customer-two-col">
+        <!-- Left: Plain-Language Findings & 1-Click Ways Forward -->
+        <div class="card" style="display:flex; flex-direction:column; gap:18px;">
+          <div>
+            <div class="section-title" style="font-size:17px;" id="i18n-cust-sec-title">Your Assessment &amp; Next Steps</div>
+            <div class="section-sub" style="font-size:12.5px;" id="i18n-cust-sec-sub">Plain-English guidance — zero internal bank scores or confusing jargon</div>
+          </div>
+
+          <div id="cust-findings-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div id="cust-ways-wrap" style="display:none; flex-direction:column; gap:10px;">
+            <div style="font-size:14.5px; font-weight:700; color:var(--emerald);" id="i18n-ways-heading">
+              💡 Ways Forward — Click Any Option to Apply Instantly
+            </div>
+            <div id="cust-ways-cards" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div style="padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);" id="cust-disclaimer"></div>
+        </div>
+
+        <!-- Right: Multilingual Voice + Text AI Co-Pilot -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="section-title" style="font-size:17px;" id="i18n-chat-title">💬 TracePD Voice &amp; Chat Assistant</div>
+              <div class="section-sub" style="font-size:12px;" id="i18n-chat-sub">Speak or type in English, हिन्दी, मराठी, தமிழ், or తెలుగు</div>
+            </div>
+            <label style="font-size:12px; display:inline-flex; align-items:center; gap:5px; color:var(--text-muted); cursor:pointer;">
+              <input type="checkbox" id="chk-auto-speak" /> <span id="i18n-autospeak">Auto-speak replies</span>
+            </label>
+          </div>
+
+          <div class="chat-window">
+            <div class="chat-feed" id="chat-feed"></div>
+            <div class="quick-prompts" id="dynamic-chat-chips"></div>
+            <form class="chat-compose" id="chat-form">
+              <button type="button" class="voice-btn" id="btn-mic-input" title="Speak your question">🎤 Speak</button>
+              <input type="text" class="input-box" id="chat-input" placeholder="Ask about your options, documents, or offer..." />
+              <button type="submit" class="btn btn-primary" id="i18n-btn-send">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3: CLEAN, UNCLUTTERED BANK OFFICER VIEW + OFFER DISPATCH
+         ============================================================ -->
+    <section class="screen" id="screen-officer">
+      <div class="role-ribbon">
+        <span>🏦 <strong>Active Persona: Bank Officer View (Credit Underwriter)</strong> — Calibrated PD, FOIR, WOE drivers &amp; Plan-A dispatch</span>
+        <span class="badge badge-emerald">🔒 Raw PAN / Aadhaar / Acct Masked</span>
+      </div>
+      <div class="card card-sm" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="section-title" style="font-size:18px;" id="off-title">Underwriting Review</span>
+            <span class="badge badge-emerald" id="off-outcome-badge">PASS TO POLICY APPROVAL</span>
+            <span class="badge badge-blue">🔒 PII Masked</span>
+          </div>
+          <div class="section-sub" style="font-size:12.5px; font-weight:600; color:var(--text-body);" id="off-orig-ask-line"></div>
+          <div class="section-sub" style="font-size:12px;" id="off-req-meta"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="off-quick-borrower" class="input-box" style="padding:7px 10px; font-weight:600; width:auto;">
+            <option value="current">Current Active Applicant</option>
+            <option value="prime_borrower">Demo: Aarav Kulkarni (Prime)</option>
+            <option value="hidden_obligations">Demo: Rohan Deshmukh (Hidden EMIs)</option>
+            <option value="insufficient_evidence">Demo: Meera Nair (Blurry Scan)</option>
+          </select>
+          <button type="button" class="btn" id="btn-toggle-sim-drawer">🎛️ What-If Sandbox</button>
+          <button type="button" class="btn btn-blue" id="btn-off-reset" style="display:none;">↺ Reset to Customer's Original Ask</button>
+        </div>
+      </div>
+
+      <!-- Sandbox vs Original Customer Ask Comparison Banner (Only visible during Officer Sandbox test) -->
+      <div id="off-sandbox-banner" style="display:none; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; padding:14px 18px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#1d4ed8; text-transform:uppercase; letter-spacing:0.04em;">
+            🧪 Officer Sandbox Preview Only (Customer View Still Shows Original Request)
+          </div>
+          <div style="font-size:13.5px; color:#0f172a; margin-top:3px;" id="off-sandbox-compare-text"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-send-sandbox-offer">📨 Send Sandbox Terms as Plan A</button>
+          <button type="button" class="btn" id="btn-banner-reset">↺ Reset to Original Request</button>
+        </div>
+      </div>
+
+      <!-- Optional Collapsible Simulator Drawer -->
+      <div class="sim-drawer" id="off-sim-drawer">
+        <div class="sim-drawer-grid">
+          <div class="field-box">
+            <div class="field-header"><span>Loan Amount</span><strong id="off-lbl-loan">₹3,50,000</strong></div>
+            <input type="range" id="off-inp-loan" min="25000" max="1200000" step="5000" value="350000" />
+          </div>
+          <div class="field-box">
+            <div class="field-header"><span>Tenure (Months)</span></div>
+            <select id="off-inp-tenure" class="input-box">
+              <option value="12">12 Months</option>
+              <option value="24">24 Months</option>
+              <option value="36" selected>36 Months</option>
+              <option value="48">48 Months</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <div class="field-header"><span>Employment Tenure</span><strong id="off-lbl-emp">30m</strong></div>
+            <input type="range" id="off-inp-emp" min="3" max="144" step="1" value="30" />
+          </div>
+          <div class="field-box">
+            <div class="field-header"><span>Prior 12m Delinquencies</span></div>
+            <select id="off-inp-delinq" class="input-box">
+              <option value="0">0 Delinquencies</option>
+              <option value="1">1 Delinquency</option>
+              <option value="2">2 Delinquencies</option>
+              <option value="3">3+ Delinquencies</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-off-rescore">▶ Test Sandbox Terms</button>
+        </div>
+      </div>
+
+      <!-- Clean 3-KPI Summary Strip -->
+      <div class="kpi-row-3">
+        <div class="metric-card">
+          <div class="metric-label">Calibrated 12-Month PD</div>
+          <div class="metric-number" id="off-pd-num">—</div>
+          <div class="metric-foot" id="off-pd-foot">—</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">True Cash-Flow FOIR (Cap: 50%)</div>
+          <div class="metric-number" id="off-foir-num">—</div>
+          <div class="foir-track">
+            <div class="foir-part decl" id="off-bar-decl" style="width:10%;"></div>
+            <div class="foir-part hid" id="off-bar-hid" style="width:0%;"></div>
+            <div class="foir-part prop" id="off-bar-prop" style="width:12%;"></div>
+            <div class="foir-cap-line"></div>
+          </div>
+          <div class="metric-foot" id="off-foir-foot">—</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Verified Income &amp; Hidden Debt</div>
+          <div class="metric-number" id="off-inc-num">—</div>
+          <div class="metric-foot" id="off-debt-foot">—</div>
+        </div>
+      </div>
+
+      <!-- Focused Officer Sub-Tabs -->
+      <div class="card">
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-sub="summary">1. Policy Checks &amp; Send Plan A to Customer</button>
+          <button type="button" class="subtab-btn" data-sub="drivers">2. PD Risk Drivers (WOE)</button>
+          <button type="button" class="subtab-btn" data-sub="evidence">3. Redacted Payslip &amp; Bank Ledger</button>
+        </div>
+
+        <!-- Sub-Tab 1: Policy Checks & Officer -> Customer Dispatch -->
+        <div class="subtab-pane active" id="sub-summary">
+          <div id="off-reasons-box" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div id="off-whatif-box" style="margin-top:18px; display:none;">
+            <div style="font-size:15px; font-weight:700; margin-bottom:10px;">
+              ⚡ Deterministic Counter-Offers (Simulate Here or Send Plan A Directly to Customer)
+            </div>
+            <div id="off-whatif-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px;"></div>
+          </div>
+
+          <!-- Two-Way Officer Action Dispatch Bar -->
+          <div style="margin-top:20px; padding:16px 18px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; display:flex; flex-direction:column; gap:10px;">
+            <strong style="font-size:14px;">📨 Officer Action — Dispatch Decision / Offer to Customer Portal</strong>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="text" class="input-box" id="off-custom-note" placeholder="Optional plain-English note for customer (never include PD scores)..." />
+              <button type="button" class="btn btn-primary" id="btn-dispatch-plan-a">📨 Send Plan A Offer to Customer</button>
+              <button type="button" class="btn" id="btn-dispatch-doc-req">📎 Request Clearer Docs From Customer</button>
+            </div>
+            <div id="off-dispatch-feedback" style="font-size:12.5px; color:var(--emerald); font-weight:600;"></div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: WOE Risk Drivers -->
+        <div class="subtab-pane" id="sub-drivers">
+          <div class="section-sub" style="margin-bottom:12px;">
+            Exact additive log-odds contribution (β × WOE): <strong>Teal</strong> lowers default risk · <strong>Rose</strong> increases default risk.
+          </div>
+          <div id="off-woe-rows"></div>
+        </div>
+
+        <!-- Sub-Tab 3: Redacted Payslip + Bank Ledger -->
+        <div class="subtab-pane" id="sub-evidence">
+          <div class="apply-grid" style="margin-bottom:18px;">
+            <div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px;" id="off-ps-caption">Redacted Payslip Sent to AI</div>
+              <img id="off-ps-img" style="width:100%; border-radius:10px; border:1px solid var(--border);" alt="Redacted Payslip" />
+            </div>
+            <div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Gemini Extracted Observations &amp; Flags</div>
+              <div id="off-obs-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:14px;">PII-Masked Bank Statement Transactions</strong>
+            <div style="display:flex; gap:6px;" id="off-ledger-filters">
+              <button type="button" class="btn" data-lf="all" style="padding:4px 10px; font-size:12px;">All</button>
+              <button type="button" class="btn" data-lf="emi" style="padding:4px 10px; font-size:12px;">Flagged EMIs</button>
+              <button type="button" class="btn" data-lf="salary" style="padding:4px 10px; font-size:12px;">Salary Credits</button>
+            </div>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Txn ID</th>
+                  <th>Date</th>
+                  <th>Masked Narration</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody id="off-ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 4: MODEL VALIDATOR / RISK OFFICER VIEW
+         ============================================================ -->
+    <section class="screen" id="screen-governance">
+      <div class="role-ribbon">
+        <span>📊 <strong>Active Persona: Model Validator View (Model Risk Officer)</strong> — Out-of-sample AUC/KS/Brier, D1–D10 deciles &amp; MRM</span>
+        <span class="badge badge-emerald">✓ Zero Train-Test Leakage</span>
+      </div>
+      <div>
+        <div class="section-title">Statistical PD Scorecard — Model Validation &amp; Governance</div>
+        <div class="section-sub">Monotonic WOE + Calibrated Logistic Regression evaluated on unseen holdout cohort (N = 1,027)</div>
+      </div>
+
+      <div class="kpi-row-3" id="gov-kpis" style="grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));"></div>
+
+      <div class="apply-grid">
+        <div class="card">
+          <div style="font-size:15px; font-weight:700; margin-bottom:4px;">Decile Calibration (D01 Riskiest → D10 Safest)</div>
+          <div class="section-sub" style="font-size:12px; margin-bottom:12px;">Blue = Predicted PD · Teal = Observed Bad Rate</div>
+          <div id="gov-decile-svg"></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px; font-weight:700; margin-bottom:4px;">WOE Feature Monotonicity Check</div>
+          <div class="section-sub" style="font-size:12px; margin-bottom:10px;">Click any feature to verify strictly monotonic bad rates</div>
+          <div id="gov-feat-pills" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+          <div id="gov-woe-bars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px; font-weight:700; margin-bottom:10px;">Holdout Decile Gains, KS &amp; Lift Table</div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Decile</th>
+                <th>Loans</th>
+                <th>PD Range</th>
+                <th>Mean Pred PD</th>
+                <th>Observed Bad Rate</th>
+                <th>Bads</th>
+                <th>Cum % Bads</th>
+                <th>KS</th>
+                <th>Lift</th>
+              </tr>
+            </thead>
+            <tbody id="gov-decile-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px; font-weight:700; margin-bottom:4px;">Champion vs. Tree-Based Challengers</div>
+        <div class="section-sub" style="font-size:12.5px; margin-bottom:12px;" id="gov-rationale"></div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Status</th>
+                <th>Train AUC</th>
+                <th>Unseen Test AUC</th>
+                <th>Test KS</th>
+                <th>Test Brier</th>
+                <th>Decile Cal Gap</th>
+              </tr>
+            </thead>
+            <tbody id="gov-challenger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Gemini API Key -->
+  <div class="modal-overlay" id="modal-key">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:16px;">🔑 Connect Live Gemini API Key</strong>
+        <button type="button" class="btn" data-close="modal-key" style="padding:4px 10px;">✕</button>
+      </div>
+      <p class="section-sub" style="font-size:13px;">
+        TracePD works offline out of the box. Add a free Google AI Studio key to activate live Gemini multimodal OCR, multilingual Q&amp;A, and neural voice TTS:
+      </p>
+      <a class="btn btn-blue" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
+        🌐 1. Open Google AI Studio (Get Free Key) ↗
+      </a>
+      <input type="password" class="input-box" id="inp-api-key" placeholder="Paste AIzaSy... key here" />
+      <div id="key-msg" style="font-size:12.5px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn" data-close="modal-key">Close</button>
+        <button type="button" class="btn btn-primary" id="btn-save-key">Save &amp; Verify Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

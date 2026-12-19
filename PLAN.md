@@ -6,7 +6,7 @@
 
 ## Specific Model Routing Legend
 - **Gemini 4 Carbon (`inherit` / `pro`)**: Phases 1–4 — Synthetic cohort & fixtures, Statistical PD Engine (`WOE/IV` + Logistic Regression + Calibration + `AUC`/`Gini`/`KS`/`Brier`), PII scrubber & Gemini extraction schemas, Deterministic Decision Engine (FOIR + closed-form What-If solver), and Guardrail/Math tests.
-- **Gemini 4 Neon (switch selector in Phase 5, or `pro`)**: Phase 5 — Multi-file FastAPI endpoints (`src/tracepd/api/`), Dual-View Streamlit Workbench (`src/tracepd/ui/`), and Customer Chat plumbing (`src/tracepd/chat/`).
+- **Gemini 4 Neon (switch selector in Phase 5, or `pro`)**: Phase 5 — Multi-file FastAPI endpoints (`src/tracepd/api/`), Multi-Persona Fintech Web Application (`src/tracepd/ui/web/`), and Customer Chat plumbing (`src/tracepd/chat/`).
 - **Gemini 4 Hydrogen (`flash`)**: Living `PLAN.md`, `README.md`, and docs updates.
 - **Flash-Lite (`flash_lite`)**: `git status`, staging, and conventional `git commit` checkpoints.
 
@@ -81,6 +81,6 @@
   - [x] `CustomerView`: plain-language summary, customer-safe reasons, actionable `WhatIfPath` options only (zero raw PD, WOE, internal cutoffs, or approval guarantees)
 - [x] Implement `src/tracepd/chat/assistant.py` (`gemini-2.5-flash-lite` + offline fallback strictly over `CustomerView`)
 - [x] Build `src/tracepd/pipeline.py` & `src/tracepd/api/app.py` (`/health`, `/model-card`, `/demo/borrowers`, `/assess/demo/{archetype}`, `/assess/upload`, `/customer/chat`)
-- [x] Build `src/tracepd/ui/workbench.py` (3-tab Dual-View Streamlit Workbench: Credit Officer | Customer + Chat | Model Governance Card with Deciles & Champion vs Challenger)
+- [x] Build Multi-Persona Fintech Web Application (`src/tracepd/ui/web/`): Loan Application | Customer View + 5-Language Voice Chat | Bank Officer View + What-If Sandbox | Model Validator View (`D1–D10` Deciles, WOE Monotonicity & Champion vs. Challenger MRM)
 - [x] Update `models/model_card.json` with descending Risk Decile Gains/KS/Lift (`D1`–`D10`) and Champion (`WOE + LogisticRegression`) vs Challenger (`Monotonic HistGradientBoosting`, `RandomForest`) benchmarks
 - [x] Full 16-test `pytest` suite (`tests/guardrails/test_view_isolation.py`, `tests/unit/test_api.py`, etc.) passing with 0 ruff errors

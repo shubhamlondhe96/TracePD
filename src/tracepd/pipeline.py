@@ -64,17 +64,33 @@ def verify_and_save_gemini_key(api_key: str, env_path: Path) -> tuple[bool, str]
                 os.environ["GEMINI_API_KEY"] = cleaned
                 return True, f"Saved to .env & verified live with `{model_id}`!"
         except (genai_errors.APIError, ValueError, OSError) as exc:
-            last_err = f"{model_id}: {exc}"
+            safe_msg = str(exc).replace(cleaned, "[REDACTED_KEY]")
+            last_err = f"{model_id}: {safe_msg[:180]}"
             continue
 
     return False, f"Key test failed ({last_err})"
+
+
+def resolve_repo_root() -> Path:
+    env_root = os.getenv("TRACEPD_ROOT", "").strip()
+    if env_root:
+        p = Path(env_root).resolve()
+        if (p / "configs" / "credit_policy.yaml").exists():
+            return p
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / "configs" / "credit_policy.yaml").exists():
+        return candidate
+    cwd = Path.cwd().resolve()
+    if (cwd / "configs" / "credit_policy.yaml").exists():
+        return cwd
+    return candidate
 
 
 class TracePDPipeline:
     """Coordinates Layer 1 (Ingest/PII) -> Layer 2 (Gemini + PD) -> Layer 3 (Policy) -> Layer 4 (Views)."""
 
     def __init__(self, repo_root: Path | None = None) -> None:
-        self.repo_root = repo_root or Path(__file__).resolve().parents[2]
+        self.repo_root = repo_root or resolve_repo_root()
         self.policy_path = self.repo_root / "configs" / "credit_policy.yaml"
         self.policy = load_credit_policy(self.policy_path)
         self.scorecard = TracePDScorecard.load_or_train(self.repo_root)
@@ -171,6 +187,7 @@ class TracePDPipeline:
         payslip_text_hint: str = "",
         prefer_live_gemini: bool = True,
         api_key: str | None = None,
+        cleared_obligation_amount_inr: float = 0.0,
     ) -> AssessmentOutput:
         bundle = build_scrubbed_bundle(
             application_payload=application_payload,
@@ -180,7 +197,10 @@ class TracePDPipeline:
             payslip_text_hint=payslip_text_hint,
         )
         return self.assess_bundle(
-            bundle, prefer_live_gemini=prefer_live_gemini, api_key=api_key
+            bundle,
+            prefer_live_gemini=prefer_live_gemini,
+            api_key=api_key,
+            cleared_obligation_amount_inr=cleared_obligation_amount_inr,
         )
 
     def load_model_card(self) -> dict[str, Any]:

@@ -69,12 +69,21 @@ def project_two_views(
         for p in decision.paths_forward
     ]
 
+    doc_issue_codes = {"RC_DOC_UNREADABLE", "RC_THIN_BANK_HISTORY", "RC_INCOME_MISMATCH"}
+    has_doc_issue = any(c in doc_issue_codes for c in decision.reason_codes)
+
     if decision.outcome == DecisionOutcome.PASS_TO_POLICY_APPROVAL:
         headline = "Ready for Final Credit Verification"
         summary = (
             "Your payslip and bank statement cash flows are consistent with your application. "
             "Your request has moved forward to final verification — please keep standard KYC "
             "and employment confirmation handy."
+        )
+    elif decision.outcome == DecisionOutcome.MANUAL_REVIEW and not has_doc_issue:
+        headline = "Application Under Final Specialist Review"
+        summary = (
+            "Your documents and monthly affordability were verified cleanly. A credit specialist "
+            "is completing a routine final review of your application."
         )
     elif decision.outcome == DecisionOutcome.MANUAL_REVIEW:
         headline = "Action Needed: Clearer Documents or Specialist Review"

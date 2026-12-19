@@ -1,0 +1,19 @@
+# Exclude secrets, virtualenvs, git metadata, and local caches from Cloud Run / Docker builds
+.git
+.gitignore
+.venv
+venv
+env
+.env
+.env.*
+!.env.example
+models/*.joblib
+models/*.pkl
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+tests
+TRACEPD_Pitch_Deck.pdf
+.DS_Store

@@ -85,7 +85,7 @@ TrancePD/
 │   ├── views/                       # CreditOfficerView & CustomerView projections
 │   ├── chat/                        # Grounded Customer Q&A assistant (CustomerView-scoped)
 │   ├── api/                         # FastAPI service endpoints (Cloud Run ready)
-│   └── ui/                          # Dual-view demo workbench (Credit Officer | Customer)
+│   └── ui/                          # Multi-Persona Fintech Web Application (src/tracepd/ui/web/)
 └── tests/
     ├── guardrails/                  # PII leakage, CustomerView isolation & no-LLM-PD tests
     └── unit/                        # PD calibration, FOIR math & decision routing tests
@@ -105,20 +105,40 @@ At application runtime, the same tiering applies:
 
 ---
 
+## Multi-Persona Fintech Web Application
+
+The unified FastAPI service serves four explicit role views from `src/tracepd/ui/web/`:
+
+1. **Loan Application**: Submit new applications with payslip and bank feed inputs or run any canonical synthetic borrower archetype.
+2. **Customer View**: Plain-language decision summary, 5-language UI, Gemini `v1beta` Neural TTS & Multimodal STT voice chat, inline document re-upload, and Plan-A offer acceptance — strictly isolated from raw PD, WOE, internal cutoffs, or approval guarantees.
+3. **Bank Officer View**: Masked evidence with payslip/transaction citations, calibrated PD, WOE risk drivers, FOIR breakdown, policy gates, isolated What-If Sandbox, and Plan-A dispatch.
+4. **Model Validator View**: `D1–D10` Deciles (Gains/KS/Lift), WOE Monotonicity diagnostics, and Champion vs. Challenger MRM benchmarks.
+
+---
+
 ## Quickstart: Run Locally
 
 ```bash
 # Generate synthetic data & train PD scorecard
 .venv/bin/python scripts/generate_synthetic_data.py && .venv/bin/python scripts/train_pd_model.py
 
-# Launch Dual-View Streamlit Workbench
-.venv/bin/streamlit run src/tracepd/ui/workbench.py
-
-# Launch Cloud Run-ready FastAPI server
-.venv/bin/uvicorn tracepd.api.app:app --reload --port 8080
+# Launch Unified FastAPI + Multi-Persona Web Application (served at http://127.0.0.1:8080/ or 8501)
+.venv/bin/uvicorn tracepd.api.app:app --host 0.0.0.0 --port 8080
 
 # Run full unit + guardrail test suite (works deterministically offline without live API keys)
 .venv/bin/pytest -v
+```
+
+---
+
+## Deploy to Google Cloud Run (1 Command)
+
+```bash
+gcloud run deploy tracepd \
+  --source . \
+  --region asia-south1 \
+  --allow-unauthenticated \
+  --set-env-vars GEMINI_API_KEY="YOUR_GOOGLE_AI_STUDIO_KEY"
 ```
 
 See [PLAN.md](./PLAN.md) for current implementation progress.
