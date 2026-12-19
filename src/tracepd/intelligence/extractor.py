@@ -164,48 +164,51 @@ def extract_evidence_report(
         return _analyze_deterministically(bundle)
 
     from google import genai
+    from google.genai import errors as genai_errors
     from google.genai import types
 
     resolved_key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
     model_id = os.getenv("GEMINI_EXTRACTION_MODEL", "gemini-2.5-flash")
-    client = genai.Client(api_key=resolved_key)
 
-    txns_payload = [t.model_dump() for t in bundle.transactions]
-    prompt = (
-        "You are TracePD's financial document evidence extractor.\n"
-        "STRICT GUARDRAILS:\n"
-        "1. Extract factual income, bank salary credits, and ALL recurring EMI/loan/BNPL/NACH "
-        "monthly debit obligations with exact `txn_id` citations.\n"
-        "2. If the payslip image/text is blurry, occluded, or net salary cannot be read with "
-        "certainty, set `payslip_readable=false`, `extraction_confidence <= 0.40`, and "
-        "`extracted_monthly_net_salary_inr=null`. Never guess numbers.\n"
-        "3. NEVER compute Probability of Default (PD), risk scores, or lending decisions.\n\n"
-        f"Declared existing monthly EMI (INR): {bundle.application.declared_existing_emi_inr}\n"
-        f"Observed statement months: {bundle.statement_months}\n"
-        f"PII-scrubbed OCR hint (if any):\n{bundle.masked_payslip_text}\n\n"
-        f"PII-scrubbed Bank Feed Transactions JSON:\n{json.dumps(txns_payload, indent=2)}"
-    )
-
-    contents: list[object] = [prompt]
-    if bundle.redacted_payslip_png_bytes is not None:
-        contents.append(
-            types.Part.from_bytes(
-                data=bundle.redacted_payslip_png_bytes,
-                mime_type="image/png",
-            )
+    try:
+        client = genai.Client(api_key=resolved_key)
+        txns_payload = [t.model_dump() for t in bundle.transactions]
+        prompt = (
+            "You are TracePD's financial document evidence extractor.\n"
+            "STRICT GUARDRAILS:\n"
+            "1. Extract factual income, bank salary credits, and ALL recurring EMI/loan/BNPL/NACH "
+            "monthly debit obligations with exact `txn_id` citations.\n"
+            "2. If the payslip image/text is blurry, occluded, or net salary cannot be read with "
+            "certainty, set `payslip_readable=false`, `extraction_confidence <= 0.40`, and "
+            "`extracted_monthly_net_salary_inr=null`. Never guess numbers.\n"
+            "3. NEVER compute Probability of Default (PD), risk scores, or lending decisions.\n\n"
+            f"Declared existing monthly EMI (INR): {bundle.application.declared_existing_emi_inr}\n"
+            f"Observed statement months: {bundle.statement_months}\n"
+            f"PII-scrubbed OCR hint (if any):\n{bundle.masked_payslip_text}\n\n"
+            f"PII-scrubbed Bank Feed Transactions JSON:\n{json.dumps(txns_payload, indent=2)}"
         )
 
-    response = client.models.generate_content(
-        model=model_id,
-        contents=contents,  # type: ignore[arg-type]
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=GeminiEvidenceReport,
-            temperature=0.0,
-        ),
-    )
+        contents: list[object] = [prompt]
+        if bundle.redacted_payslip_png_bytes is not None:
+            contents.append(
+                types.Part.from_bytes(
+                    data=bundle.redacted_payslip_png_bytes,
+                    mime_type="image/png",
+                )
+            )
 
-    parsed = GeminiEvidenceReport.model_validate_json(response.text or "{}")
-    # Defense-in-depth: scrub any string snippets returned by the model
-    cleaned_dict = json.loads(scrub_text(parsed.model_dump_json()))
-    return GeminiEvidenceReport.model_validate(cleaned_dict)
+        response = client.models.generate_content(
+            model=model_id,
+            contents=contents,  # type: ignore[arg-type]
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=GeminiEvidenceReport,
+                temperature=0.0,
+            ),
+        )
+
+        parsed = GeminiEvidenceReport.model_validate_json(response.text or "{}")
+        cleaned_dict = json.loads(scrub_text(parsed.model_dump_json()))
+        return GeminiEvidenceReport.model_validate(cleaned_dict)
+    except (genai_errors.APIError, ValueError, OSError):
+        return _analyze_deterministically(bundle)

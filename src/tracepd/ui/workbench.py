@@ -7,11 +7,12 @@ Run locally:
 from __future__ import annotations
 
 import json
-import os
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
 import streamlit as st
+from dotenv import dotenv_values
 
 from tracepd.chat.assistant import answer_customer_question
 from tracepd.pipeline import AssessmentOutput, TracePDPipeline
@@ -43,35 +44,36 @@ def _render_officer_tab(result: AssessmentOutput) -> None:
     )
     st.markdown(f"**Decision Routing:** {_outcome_badge(ov.outcome.value)}")
 
-    col1, col2, col3, col4 = st.columns(4)
+    r1c1, r1c2 = st.columns(2)
+    r2c1, r2c2 = st.columns(2)
     if ov.statistical_pd is not None:
-        col1.metric(
+        r1c1.metric(
             "Calibrated 12m PD",
             f"{ov.statistical_pd.calibrated_pd * 100:.2f}%",
             delta=f"{ov.statistical_pd.risk_band} RISK",
             delta_color="inverse" if ov.statistical_pd.risk_band != "LOW" else "normal",
         )
     else:
-        col1.metric("Calibrated 12m PD", "Not Scored", delta="Doubtful Evidence")
+        r1c1.metric("Calibrated 12m PD", "Not Scored", delta="Doubtful Evidence")
 
-    col2.metric(
+    r1c2.metric(
         "Post-Loan FOIR",
         f"{dec.post_loan_foir * 100:.1f}%" if dec.post_loan_foir is not None else "N/A",
         delta="Policy Cap: 50.0%",
         delta_color="off",
     )
-    col3.metric(
+    r2c1.metric(
         "Verified Monthly Income",
-        f"INR {dec.verified_monthly_income_inr:,.0f}"
+        f"₹{dec.verified_monthly_income_inr:,.0f}"
         if dec.verified_monthly_income_inr is not None
         else "Unverified",
     )
-    col4.metric(
+    r2c2.metric(
         "Effective Existing EMIs",
-        f"INR {dec.total_monthly_obligations_inr:,.0f}/mo"
+        f"₹{dec.total_monthly_obligations_inr:,.0f}/mo"
         if dec.total_monthly_obligations_inr is not None
         else "Unverified",
-        delta=f"Proposed EMI: INR {dec.proposed_emi_inr:,.0f}",
+        delta=f"Proposed EMI: ₹{dec.proposed_emi_inr:,.0f}",
         delta_color="off",
     )
 
@@ -103,7 +105,7 @@ def _render_officer_tab(result: AssessmentOutput) -> None:
             st.image(
                 result.redacted_payslip_png_bytes,
                 caption=f"Payslip Readable: {rep.payslip_readable} | Confidence: {rep.extraction_confidence:.2f}",
-                use_container_width=True,
+                width="stretch",
             )
 
     st.markdown("#### Gemini Intelligence — Extracted Evidence, Warnings & Citations")
@@ -270,7 +272,8 @@ def main() -> None:
             options=["Synthetic Demo Borrowers", "Custom Document Upload"],
             index=0,
         )
-        env_key = os.getenv("GEMINI_API_KEY", "").strip()
+        dotenv_cfg = dotenv_values(Path(__file__).resolve().parents[3] / ".env")
+        env_key = (dotenv_cfg.get("GEMINI_API_KEY") or "").strip()
         has_env_key = bool(env_key and env_key != "your_gemini_api_key_here")
         api_key_input = st.text_input(
             "Optional Gemini API Key",
@@ -283,6 +286,7 @@ def main() -> None:
             value=True,
         )
         effective_key = api_key_input.strip() or None
+        active_live = bool(use_live and effective_key)
 
         if mode == "Synthetic Demo Borrowers":
             archetype_label = st.selectbox(
@@ -296,7 +300,7 @@ def main() -> None:
             )
             result = pipe.assess_demo_borrower(
                 archetype_label[0],
-                prefer_live_gemini=use_live,
+                prefer_live_gemini=active_live,
                 api_key=effective_key,
             )
         else:
@@ -328,7 +332,7 @@ def main() -> None:
                     bank_feed_payload=feed_dict,
                     payslip_bytes=ps_bytes,
                     payslip_filename=ps_name,
-                    prefer_live_gemini=use_live,
+                    prefer_live_gemini=active_live,
                     api_key=effective_key,
                 )
             else:
@@ -348,7 +352,7 @@ def main() -> None:
         _render_officer_tab(result)
     with tab_cus:
         _render_customer_tab(
-            result, prefer_live_gemini=use_live, api_key=effective_key
+            result, prefer_live_gemini=active_live, api_key=effective_key
         )
     with tab_gov:
         _render_governance_tab(pipe.load_model_card())

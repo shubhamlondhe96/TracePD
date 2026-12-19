@@ -95,23 +95,27 @@ def answer_customer_question(
         return _offline_customer_reply(customer_view, clean_question)
 
     from google import genai
+    from google.genai import errors as genai_errors
     from google.genai import types
 
     resolved_key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
     model_id = os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash-lite")
-    client = genai.Client(api_key=resolved_key)
 
-    sys_prompt = build_customer_chat_system_prompt(customer_view)
-    response = client.models.generate_content(
-        model=model_id,
-        contents=clean_question,
-        config=types.GenerateContentConfig(
-            system_instruction=sys_prompt,
-            temperature=0.1,
-            max_output_tokens=300,
-        ),
-    )
-    reply_text = (response.text or "").strip()
-    if not reply_text:
+    try:
+        client = genai.Client(api_key=resolved_key)
+        sys_prompt = build_customer_chat_system_prompt(customer_view)
+        response = client.models.generate_content(
+            model=model_id,
+            contents=clean_question,
+            config=types.GenerateContentConfig(
+                system_instruction=sys_prompt,
+                temperature=0.1,
+                max_output_tokens=300,
+            ),
+        )
+        reply_text = (response.text or "").strip()
+        if not reply_text:
+            return _offline_customer_reply(customer_view, clean_question)
+        return scrub_text(reply_text)
+    except (genai_errors.APIError, ValueError, OSError):
         return _offline_customer_reply(customer_view, clean_question)
-    return scrub_text(reply_text)
