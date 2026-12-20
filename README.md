@@ -1,8 +1,16 @@
 # TracePD
 
-**Transparent Risk Assessment & Cash-Flow Evidence for PD** · [Pitch Deck](./TRACEPD_Pitch_Deck.pdf) · [Implementation Roadmap](./PLAN.md)
+**Transparent Risk Assessment & Cash-Flow Evidence for PD** · **[Live Demo (Cloud Run)](https://tracepd-766767163697.asia-south1.run.app/)** · [Pitch Deck](./TRACEPD_Pitch_Deck.pdf) · [Implementation Roadmap](./PLAN.md)
 
-TracePD is an evidence-first AI credit risk co-pilot built for retail lending. It separates **pre-AI PII redaction**, **Gemini multimodal cash-flow evidence extraction**, **interpretable statistical Probability of Default (PD) modeling**, **deterministic policy & counterfactual math**, and **strictly audience-scoped role views** — so every credit decision is accurate, calibrated, auditable, and explainable without leaking risk internals to borrowers.
+![Gemini 4 Sprints Pune](https://img.shields.io/badge/Gemini%204%20Sprints-Pune%20Edition-0d9488?style=flat-square)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-2563eb?style=flat-square)
+![Holdout ROC-AUC](https://img.shields.io/badge/Holdout%20ROC--AUC-0.7215-059669?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-20%2F20%20Passing-059669?style=flat-square)
+![Live on Cloud Run](https://img.shields.io/badge/Deploy-Google%20Cloud%20Run-4285f4?style=flat-square)
+
+> **Try Live Now (no signup):** **[https://tracepd-766767163697.asia-south1.run.app/](https://tracepd-766767163697.asia-south1.run.app/)** — Submit a fresh custom loan profile or test the 3 canonical borrower cases across all 4 role tabs in under 2 minutes.
+
+TracePD is an evidence-first AI credit risk co-pilot built for retail lending (**Gemini 4 Sprints — Pune Edition**). It separates **pre-AI PII redaction**, **Gemini multimodal cash-flow evidence extraction**, **interpretable statistical Probability of Default (PD) modeling**, **deterministic policy & counterfactual math**, and **strictly audience-scoped role views** — so every credit decision is accurate, calibrated, auditable, and explainable without leaking risk internals to borrowers.
 
 ---
 
@@ -163,8 +171,8 @@ Requires **Python `>=3.11`**.
 
 ```bash
 # Clone & enter repository
-git clone <your-repo-url>
-cd TrancePD
+git clone https://github.com/shubhamlondhe96/TracePD.git
+cd TracePD
 
 # Create virtual environment & install package with dev dependencies
 python3.11 -m venv .venv
